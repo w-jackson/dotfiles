@@ -12,12 +12,11 @@ git -> ~/dotfiles/git
 ...
 ```
 
-The package folder for an app should mirror the structure its config would normally take in the home directory. This means making a `.config/<app-name>` folder in some cases.
+The package folder for an app should mirror the structure its config would normally take in the home directory. This means making a `.config/<app-name>` folder in most cases.
 
 ```text
 ~/.zshrc -> ~/dotfiles/zsh/.zshrc
-~/.gitconfig -> ~/dotfiles/git/.gitconfig
-~/.config/git/ignore -> ~/dotfiles/git/.config/git/ignore
+~/.config/git/config -> ~/dotfiles/git/.config/git/config
 ...
 ```
 
@@ -32,4 +31,11 @@ To update all symlinks (from `~/dotfiles`):
 ```bash
 stow */
 ```
+## Git
+
+To use the shared git configuration without issues follow these guidelines:
+
+* Tracked repositories should go in either `Code/personal` or `Code/work`
+* Use SSH instead of HTTPS
+* Create a separate `dotfiles/git/.config/git/work` configuration file on work machines
 
